@@ -2,7 +2,7 @@ plugins {
     id("java")
 }
 
-group = "com.ll"
+group = "com"
 version = "1.0-SNAPSHOT"
 
 repositories {
