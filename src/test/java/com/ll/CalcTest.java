@@ -43,6 +43,4 @@ public class CalcTest {
     void t6() {
         assertThat(Calc.run("3 - 1")).isEqualTo(2);
     }
-
-
 }
