@@ -2,15 +2,23 @@ package com.ll;
 
 public class Calc {
     public static int run(String expression) {
-        if (expression.contains(" + ")) {
-            String[] expressionBits = expression.split(" \\+ ");
-            return Integer.parseInt(expressionBits[0]) + Integer.parseInt(expressionBits[1]);
-        } else if (expression.contains(" - ")) {
-            String[] expressionBits = expression.split(" - ");
-            return Integer.parseInt(expressionBits[0]) - Integer.parseInt(expressionBits[1]);
+        String[] expressionBits = expression.split(" ");
+
+        int result = Integer.parseInt(expressionBits[0]);
+
+        for (int i = 1; i < expressionBits.length; i += 2) {
+            String operator = expressionBits[i];
+
+            int num = Integer.parseInt(expressionBits[i + 1]);
+
+            if(operator.equals("+")) {
+                result += num;
+            } else if(operator.equals("-")) {
+                result -= num;
+            }
         }
 
-        return Integer.parseInt(expression);
+        return result;
     }
 
 }
