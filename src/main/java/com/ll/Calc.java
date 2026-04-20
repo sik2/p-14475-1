@@ -40,18 +40,20 @@ public class Calc {
             return run(left) - run(right);
         }
 
-        if (expression.contains(" * ")) {
-            String[] bits = expression.split(" \\* ", 2);
+        int lastMul = expression.lastIndexOf(" * ");
+        int lastDiv = expression.lastIndexOf(" / ");
+        int index = Math.max(lastMul, lastDiv); // 둘 중 더 오른쪽에 있는 연산자를 선택 -> 앞의껄 먼저 처리해야하기에
 
-            return run(bits[0]) * run(bits[1]);
-        }
-
-        if (expression.contains(" / ")) {
-            int index = expression.lastIndexOf(" / ");
+        if (index != -1) {
             String left = expression.substring(0, index);
             String right = expression.substring(index + 3);
+            String operator = expression.substring(index + 1, index + 2); // 어떤 연산자인지 확인
 
-            return run(left) / run(right);
+            if (operator.equals("*")) {
+                return run(left) * run(right);
+            } else {
+                return run(left) / run(right);
+            }
         }
 
         return Integer.parseInt(expression.replace(" ", ""));
