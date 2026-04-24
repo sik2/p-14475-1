@@ -4,6 +4,11 @@ public class Calc {
     public static int run(String expr) {
         expr = expr.trim();
 
+        // 괄호 제거
+        if (expr.startsWith("(") && expr.endsWith(")")) {
+            return run(expr.substring(1, expr.length() - 1));
+        }
+
         int idx = findOperator(expr, '+');
         if (idx != -1) {
             return run(expr.substring(0, idx)) + run(expr.substring(idx + 1));
