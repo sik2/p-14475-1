@@ -2,16 +2,21 @@ package com.ll;
 
 public class Calc {
     public static int run(String expr) {
+        expr = expr.trim();
+
+        // + 먼저 처리
         if (expr.contains("+")) {
-            String[] parts = expr.split(" \\+ ");
-            return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]);
+            int idx = expr.lastIndexOf("+");
+            return run(expr.substring(0, idx)) + run(expr.substring(idx + 1));
         }
 
+        // - 처리
         if (expr.contains("-")) {
-            String[] parts = expr.split(" - ");
-            return Integer.parseInt(parts[0]) - Integer.parseInt(parts[1]);
+            int idx = expr.lastIndexOf("-");
+            return run(expr.substring(0, idx)) - run(expr.substring(idx + 1));
         }
 
-        return 0;
+        // 숫자
+        return Integer.parseInt(expr.trim());
     }
 }
