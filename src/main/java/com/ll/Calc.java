@@ -16,6 +16,11 @@ public class Calc {
             return run(expr.substring(0, idx)) - run(expr.substring(idx + 1));
         }
 
+        if (expr.contains("*")) {
+            int idx = expr.lastIndexOf("*");
+            return run(expr.substring(0, idx)) * run(expr.substring(idx + 1));
+        }
+
         // 숫자
         return Integer.parseInt(expr.trim());
     }
