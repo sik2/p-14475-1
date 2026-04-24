@@ -4,24 +4,51 @@ public class Calc {
     public static int run(String expr) {
         expr = expr.trim();
 
-        // + 먼저 처리
-        if (expr.contains("+")) {
-            int idx = expr.lastIndexOf("+");
+        int idx = findOperator(expr, '+');
+        if (idx != -1) {
             return run(expr.substring(0, idx)) + run(expr.substring(idx + 1));
         }
 
-        // - 처리
-        if (expr.contains("-")) {
-            int idx = expr.lastIndexOf("-");
+        idx = findOperator(expr, '-');
+        if (idx != -1) {
             return run(expr.substring(0, idx)) - run(expr.substring(idx + 1));
         }
 
-        if (expr.contains("*")) {
-            int idx = expr.lastIndexOf("*");
+        idx = findOperator(expr, '*');
+        if (idx != -1) {
             return run(expr.substring(0, idx)) * run(expr.substring(idx + 1));
         }
 
-        // 숫자
-        return Integer.parseInt(expr.trim());
+        return Integer.parseInt(expr);
+    }
+
+    private static int findOperator(String expr, char op) {
+        for (int i = expr.length() - 1; i >= 0; i--) {
+            char c = expr.charAt(i);
+
+            if (c != op) continue;
+
+            if (op == '-' && isUnaryMinus(expr, i)) {
+                continue;
+            }
+
+            return i;
+        }
+
+        return -1;
+    }
+
+    private static boolean isUnaryMinus(String expr, int i) {
+        int prevIndex = i - 1;
+
+        while (prevIndex >= 0 && expr.charAt(prevIndex) == ' ') {
+            prevIndex--;
+        }
+
+        if (prevIndex < 0) return true;
+
+        char prev = expr.charAt(prevIndex);
+
+        return prev == '+' || prev == '-' || prev == '*' || prev == '(';
     }
 }
