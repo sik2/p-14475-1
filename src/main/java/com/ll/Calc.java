@@ -5,6 +5,11 @@ public class Calc {
     public static int run(String expr) {
         expr = expr.trim();
 
+        // 단항 마이너스 처리
+        if (expr.startsWith("-")) {
+            return -run(expr.substring(1));
+        }
+
         // 전체 괄호 제거
         if (expr.startsWith("(") && expr.endsWith(")")) {
             return run(expr.substring(1, expr.length() - 1));
