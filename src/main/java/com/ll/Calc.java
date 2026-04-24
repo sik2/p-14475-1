@@ -10,25 +10,31 @@ public class Calc {
         }
 
         int idx = findOperator(expr, '+');
-        if (idx != -1) {
-            return run(expr.substring(0, idx)) + run(expr.substring(idx + 1));
-        }
+        if (idx != -1) return add(expr, idx);
 
         idx = findOperator(expr, '-');
-        if (idx != -1) {
-            return run(expr.substring(0, idx)) - run(expr.substring(idx + 1));
-        }
+        if (idx != -1) return subtract(expr, idx);
 
         idx = findOperator(expr, '*');
-        if (idx != -1) {
-            return run(expr.substring(0, idx)) * run(expr.substring(idx + 1));
-        }
+        if (idx != -1) return multiply(expr, idx);
 
         if (expr.startsWith("-")) {
             return -run(expr.substring(1));
         }
 
         return Integer.parseInt(expr);
+    }
+
+    private static int add(String expr, int idx) {
+        return run(expr.substring(0, idx)) + run(expr.substring(idx + 1));
+    }
+
+    private static int subtract(String expr, int idx) {
+        return run(expr.substring(0, idx)) - run(expr.substring(idx + 1));
+    }
+
+    private static int multiply(String expr, int idx) {
+        return run(expr.substring(0, idx)) * run(expr.substring(idx + 1));
     }
 
     private static boolean isWrappedByParentheses(String expr) {
